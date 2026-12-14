@@ -1,7 +1,10 @@
-/* 撮影画像はこの画面内だけで扱います。サーバー送信はまだ行いません。 */
+/* 写真は端末内でプレビューし、現在は外部送信しません。 */
 window.PhotoInput = (() => {
   let photos = [];
-  const input = document.getElementById("photo-input");
+  const inputs = [
+    document.getElementById("camera-input"),
+    document.getElementById("photo-input")
+  ];
   const list = document.getElementById("photo-list");
 
   function render(target = list, removable = true) {
@@ -31,18 +34,22 @@ window.PhotoInput = (() => {
     });
   }
 
-  input.addEventListener("change", () => {
-    for (const file of input.files || []) {
-      if (file.type.startsWith("image/")) photos.push({ file, url: URL.createObjectURL(file) });
-    }
-    input.value = "";
-    render();
+  inputs.forEach(input => {
+    input.addEventListener("change", () => {
+      for (const file of input.files || []) {
+        if (file.type.startsWith("image/")) {
+          photos.push({ file, url: URL.createObjectURL(file) });
+        }
+      }
+      input.value = "";
+      render();
+    });
   });
 
-  function getFiles() { return photos.map(p => p.file); }
+  function getFiles() { return photos.map(photo => photo.file); }
   function renderReview(target) { render(target, false); }
   function clear() {
-    photos.forEach(p => URL.revokeObjectURL(p.url));
+    photos.forEach(photo => URL.revokeObjectURL(photo.url));
     photos = [];
     render();
   }
