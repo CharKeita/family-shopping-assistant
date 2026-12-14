@@ -15,8 +15,8 @@ function setRecordUI(active) {
 }
 
 $("speech-support-note").textContent = VoiceInput.supported()
-  ? "このブラウザは音声の文字起こしに対応している可能性があります。"
-  : "このブラウザでは自動文字起こしに対応していない場合があります。録音して、あとで文字起こし機能を追加できます。";
+  ? "話した言葉が文字で表示されます。表示されない場合は、録音を止めると理由を確認できます。"
+  : "このブラウザは自動文字起こしに対応していません。録音だけでは文字になりません。";
 
 $("start-button").addEventListener("click", () => showScreen("compose-screen"));
 $("photo-only-button").addEventListener("click", () => showScreen("compose-screen"));
@@ -38,9 +38,21 @@ $("record-button").addEventListener("click", async () => {
   } else {
     const result = await VoiceInput.stop();
     audioBackup = result.audioBlob;
-    if (result.transcript) $("request-text").value = result.transcript;
-    setRecordUI(false);
-    $("record-status").textContent = "録音を止めました。文字を確認してください。";
+    if (result.transcript) {
+      $("request-text").value = result.transcript;
+      $("record-status").textContent = "文字起こしができました。内容を確認してください。";
+    } else if (!result.supported) {
+      $("record-status").textContent = "このブラウザは自動文字起こしに非対応です。現在は録音のみで、文字変換はできません。";
+    } else {
+      const reason = {
+        "network":"音声認識サービスに接続できません。ネット接続を確認してください。",
+        "not-allowed":"マイクの許可が必要です。Chromeのサイト設定を確認してください。",
+        "service-not-allowed":"端末の音声認識サービスが利用できません。",
+        "no-speech":"声を検出できませんでした。マイクに近づいて、もう一度お試しください。",
+        "audio-capture":"マイクを利用できません。"
+      };
+      $("record-status").textContent = reason[result.recognitionError] || "文字起こしできませんでした。もう一度お試しください。";
+    }
   }
 });
 
