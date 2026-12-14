@@ -1,11 +1,12 @@
 /* 写真は端末内でプレビューし、現在は外部送信しません。 */
 window.PhotoInput = (() => {
   let photos = [];
-  const inputs = [
-    document.getElementById("camera-input"),
-    document.getElementById("photo-input")
-  ];
+  const cameraInput = document.getElementById("camera-input");
+  const photoInput = document.getElementById("photo-input");
   const list = document.getElementById("photo-list");
+
+  document.getElementById("camera-button").addEventListener("click", () => cameraInput.click());
+  document.getElementById("gallery-button").addEventListener("click", () => photoInput.click());
 
   function render(target = list, removable = true) {
     if (!target) return;
@@ -34,12 +35,10 @@ window.PhotoInput = (() => {
     });
   }
 
-  inputs.forEach(input => {
+  [cameraInput, photoInput].forEach(input => {
     input.addEventListener("change", () => {
       for (const file of input.files || []) {
-        if (file.type.startsWith("image/")) {
-          photos.push({ file, url: URL.createObjectURL(file) });
-        }
+        if (file.type.startsWith("image/")) photos.push({ file, url: URL.createObjectURL(file) });
       }
       input.value = "";
       render();
