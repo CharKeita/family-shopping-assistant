@@ -1,5 +1,5 @@
-const CACHE_NAME = "family-shopping-assistant-v1";
-const FILES = ["./", "./index.html", "./css/style.css", "./js/app.js", "./js/voice.js", "./js/camera.js", "./manifest.json", "./assets/icons/icon.svg"];
+const CACHE_NAME = "family-shopping-assistant-v2";
+const FILES = ["./", "./index.html", "./style.css", "./app.js", "./voice.js", "./camera.js", "./manifest.json", "./icon.svg"];
 self.addEventListener("install", event => {
   event.waitUntil(caches.open(CACHE_NAME).then(cache => cache.addAll(FILES)));
   self.skipWaiting();
