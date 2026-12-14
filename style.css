@@ -185,17 +185,9 @@ body {
   .welcome-copy span { font-size: 12px; }
 }
 
-/* 写真入力ボタンを2つに分けてAndroidのカメラ起動を安定させる */
-.photo-picker { position: relative; margin: 10px 0; }
-.photo-picker input {
-  position: absolute;
-  width: 1px;
-  height: 1px;
-  opacity: 0;
-  overflow: hidden;
-}
-.gallery-picker {
-  background: linear-gradient(135deg, #eef6ff, #e5efff);
-  border-color: #b7cbea;
-  color: #2457a6;
-}
+
+/* 写真選択は通常のボタンから明示的に起動 */
+.photo-picker { display:flex; align-items:center; justify-content:center; gap:10px; width:100%; min-height:68px; border:2px solid #e8c987; border-radius:14px; margin:10px 0; padding:12px; color:#805b1d; background:linear-gradient(135deg,#fff8e9,#fff1d6); font-size:18px; font-weight:700; cursor:pointer; }
+.photo-picker span:first-child { font-size:25px; }
+.gallery-picker { background:linear-gradient(135deg,#eef6ff,#e5efff); border-color:#b7cbea; color:#2457a6; }
+.file-input { position:absolute; width:1px; height:1px; opacity:0; pointer-events:none; }
