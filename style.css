@@ -184,3 +184,18 @@ body {
   .welcome-copy strong { font-size: 15px; }
   .welcome-copy span { font-size: 12px; }
 }
+
+/* 写真入力ボタンを2つに分けてAndroidのカメラ起動を安定させる */
+.photo-picker { position: relative; margin: 10px 0; }
+.photo-picker input {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+  overflow: hidden;
+}
+.gallery-picker {
+  background: linear-gradient(135deg, #eef6ff, #e5efff);
+  border-color: #b7cbea;
+  color: #2457a6;
+}
