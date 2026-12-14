@@ -1,4 +1,4 @@
-const CACHE_NAME = "family-shopping-assistant-v3";
+const CACHE_NAME = "family-shopping-assistant-v4";
 const FILES = ["./", "./index.html", "./style.css", "./app.js", "./camera.js", "./manifest.json", "./icon.svg"];
 self.addEventListener("install", event => {
   event.waitUntil(caches.open(CACHE_NAME).then(cache => cache.addAll(FILES)));
