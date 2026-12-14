@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#2457a6">
+  <meta name="description" content="家族に買ってきてほしいものを簡単に伝えるアプリ">
+  <link rel="manifest" href="./manifest.json">
+  <link rel="icon" href="./assets/icons/icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="./css/style.css">
+  <title>お買いものメモ</title>
+</head>
+<body>
+  <main class="app-shell">
+    <header class="topbar">
+      <div class="brand-mark" aria-hidden="true">買</div>
+      <div>
+        <p class="eyebrow">かぞくへの おねがい</p>
+        <h1>お買いものメモ</h1>
+      </div>
+    </header>
+
+    <section id="home-screen" class="screen active" aria-labelledby="home-title">
+      <h2 id="home-title" class="screen-title">どうしますか？</h2>
+      <p class="intro">買ってきてほしいものを、声で伝えましょう。</p>
+      <button id="start-button" class="action-button primary">
+        <span class="button-icon" aria-hidden="true">🎤</span>
+        <span>声でつたえる</span>
+      </button>
+      <button id="photo-only-button" class="action-button secondary">
+        <span class="button-icon" aria-hidden="true">📷</span>
+        <span>写真をとる</span>
+      </button>
+      <p class="small-note">送る前に、内容をいっしょに確認できます。</p>
+    </section>
+
+    <section id="compose-screen" class="screen" aria-labelledby="compose-title">
+      <div class="screen-heading">
+        <button class="back-button" data-go="home-screen" aria-label="戻る">←</button>
+        <h2 id="compose-title">おねがいを入力</h2>
+      </div>
+
+      <div class="panel">
+        <h3>① 声でつたえる</h3>
+        <p class="help-text">録音ボタンを押して、買ってきてほしいものを話してください。</p>
+        <div class="record-status" id="record-status" role="status">録音していません</div>
+        <button id="record-button" class="record-button" aria-pressed="false">
+          <span aria-hidden="true">🎙️</span>
+          <span id="record-button-label">録音する</span>
+        </button>
+        <p id="speech-support-note" class="small-note"></p>
+        <label class="field-label" for="request-text">② 文字を確認・修正</label>
+        <textarea id="request-text" rows="4" placeholder="例：牛乳と食パンを買ってきてください。&#10;「いつもの醤油」のような言い方でも大丈夫です。"></textarea>
+      </div>
+
+      <div class="panel">
+        <h3>③ 必要なら写真をつける</h3>
+        <p class="help-text">商品や空き容器、パッケージなどを撮影できます。</p>
+        <label class="photo-picker">
+          <span aria-hidden="true">📷</span>
+          <span>写真を撮る・選ぶ</span>
+          <input id="photo-input" type="file" accept="image/*" capture="environment" multiple>
+        </label>
+        <div id="photo-list" class="photo-list" aria-live="polite"></div>
+      </div>
+
+      <button id="review-button" class="action-button primary">内容を確認する</button>
+    </section>
+
+    <section id="review-screen" class="screen" aria-labelledby="review-title">
+      <div class="screen-heading">
+        <button class="back-button" data-go="compose-screen" aria-label="戻る">←</button>
+        <h2 id="review-title">この内容でいいですか？</h2>
+      </div>
+      <div class="review-card">
+        <p class="review-label">家族に伝える内容</p>
+        <p id="review-text" class="review-text">まだ入力されていません。</p>
+        <div id="review-photos" class="photo-list"></div>
+      </div>
+      <p class="confirm-warning">内容と写真を確認してから、送信してください。</p>
+      <button id="send-button" class="action-button primary">家族に送る</button>
+      <button id="edit-button" class="action-button secondary">戻って直す</button>
+    </section>
+
+    <section id="done-screen" class="screen" aria-labelledby="done-title">
+      <div class="done-mark" aria-hidden="true">✓</div>
+      <h2 id="done-title" class="screen-title">送信の準備ができました</h2>
+      <p id="done-message" class="intro">現在は試作モードです。まだLINEには送信していません。</p>
+      <button id="new-request-button" class="action-button primary">最初の画面に戻る</button>
+    </section>
+
+    <footer class="footer">家族に伝えるための試作アプリ</footer>
+  </main>
+  <script src="./js/voice.js"></script>
+  <script src="./js/camera.js"></script>
+  <script src="./js/app.js"></script>
+</body>
+</html>
