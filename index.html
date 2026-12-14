@@ -31,7 +31,8 @@
       <div class="panel">
         <h3>買ってきてほしいものを撮影</h3>
         <p class="help-text">商品、空き容器、パッケージなどを撮ってください。何枚でも追加できます。</p>
-        <label class="photo-picker"><span aria-hidden="true">📷</span><span>写真を撮る・選ぶ</span><input id="photo-input" type="file" accept="image/*" capture="environment" multiple></label>
+        <label class="photo-picker"><span aria-hidden="true">📷</span><span>カメラを起動して撮る</span><input id="camera-input" type="file" accept="image/*" capture="environment"></label>
+        <label class="photo-picker gallery-picker"><span aria-hidden="true">🖼️</span><span>保存済みの写真を選ぶ</span><input id="photo-input" type="file" accept="image/*" multiple></label>
         <div id="photo-list" class="photo-list" aria-live="polite"></div>
         <p class="small-note">写真を追加したら「写真を確認する」を押してください。</p>
       </div>
